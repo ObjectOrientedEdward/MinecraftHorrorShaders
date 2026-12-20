@@ -14,7 +14,12 @@ layout(location = 0) out vec4 color;
 
 void main() {
 	color = texture(gtexture, texcoord) * glcolor;
-	color *= texture(lightmap, lmcoord);
+
+	vec3 light = texture(lightmap, lmcoord).rgb;
+	light *= vec3(1.0, 0.65, 0.3);
+
+	color.rgb *= light;
+
 	if (color.a < alphaTestRef) {
 		discard;
 	}
